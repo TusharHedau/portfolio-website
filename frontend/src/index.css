@@ -1,0 +1,45 @@
+@import "tailwindcss";
+@import "./styles/tokens.css";
+
+@layer base {
+  body {
+    background-color: var(--color-surface-base);
+    color: var(--color-text-primary);
+    font-family: 'Roboto', system-ui, sans-serif;
+    margin: 0;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  pre, code, kbd, samp {
+    font-family: 'JetBrains Mono', 'Consolas', monospace;
+  }
+
+  /* Accessible Skip Link */
+  .skip-link {
+    position: absolute;
+    top: -40px;
+    left: 0;
+    background: var(--color-surface-raised);
+    color: var(--color-text-primary);
+    padding: 8px 16px;
+    z-index: 100;
+    transition: top 0.2s;
+  }
+
+  .skip-link:focus {
+    top: 0;
+  }
+
+  /* Scroll Behavior */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Focus visible fallback */
+  *:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 2px;
+  }
+}

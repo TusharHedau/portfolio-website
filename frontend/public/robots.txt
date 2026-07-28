@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+
+# Sitemap location should be configured with the production domain during deployment
+# Example: Sitemap: https://your-domain.com/sitemap.xml
