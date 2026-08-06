@@ -5,11 +5,8 @@ import { education } from '../data/portfolio';
 
 export const Education = () => {
   return (
-<<<<<<< HEAD
     <Section id="education" label="05. Education" title="Education" description="Academic background and qualifications.">
-=======
-    <Section id="education" label="04. Education" title="Education" description="Academic background and qualifications.">
->>>>>>> 856f1625fe432d4e52105f713b3b9d2eb303aa66
+
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
         {education.map((item, index) => (
           <motion.div

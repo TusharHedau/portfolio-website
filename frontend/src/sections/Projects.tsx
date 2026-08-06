@@ -22,11 +22,8 @@ export const Projects = () => {
 
   return (
     <>
-<<<<<<< HEAD
       <Section id="projects" label="04. Projects" title="Featured Projects" description="Scalable backend systems, real-time applications, and AI-powered products built with Java and Spring Boot.">
-=======
-      <Section id="projects" label="05. Projects" title="Featured Projects" description="Scalable backend systems, real-time applications, and AI-powered products built with Java and Spring Boot.">
->>>>>>> 856f1625fe432d4e52105f713b3b9d2eb303aa66
+
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
           {projects.map((project, index) => (
             <motion.div

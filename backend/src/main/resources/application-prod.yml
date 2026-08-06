@@ -4,33 +4,18 @@ spring:
       on-profile: prod
 
   datasource:
-<<<<<<< HEAD
     url: ${dbc:mysql://localhost:3306/Myportfolio}
     username: ${root}
     password: ${1234}
     driver-class-name: ${com.mysql.cj.jdbc.Driver}
-=======
-    url: jdbc:h2:mem:portfoliodb
-    driver-class-name: org.h2.Driver
-    username: sa
-    password:
-
-  h2:
-    console:
-      enabled: false
->>>>>>> 856f1625fe432d4e52105f713b3b9d2eb303aa66
 
   jpa:
     hibernate:
       ddl-auto: update
     open-in-view: false
-<<<<<<< HEAD
     properties:
       hibernate:
         dialect: org.hibernate.dialect.MySQLDialect
-=======
-    database-platform: org.hibernate.dialect.H2Dialect
->>>>>>> 856f1625fe432d4e52105f713b3b9d2eb303aa66
 
   mail:
     host: ${MAIL_HOST:smtp.gmail.com}
@@ -47,7 +32,6 @@ spring:
 server:
   port: ${PORT:8080}
 
-<<<<<<< HEAD
   compression:
     enabled: true
     mime-types: text/plain,text/html,text/xml,text/css,application/json,application/javascript,application/xml+rss,application/atom+xml,image/svg+xml
@@ -80,8 +64,7 @@ springdoc:
 
   swagger-ui:
     path: /swagger-ui/index.html
-=======
+
 github:
   username: ${GITHUB_USERNAME:TusharHedau}
   token: ${GITHUB_TOKEN:}
->>>>>>> 856f1625fe432d4e52105f713b3b9d2eb303aa66

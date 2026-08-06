@@ -37,12 +37,7 @@ function App() {
         <Suspense fallback={<div className="min-h-[300px]" aria-hidden="true" />}>
           <Certifications />
         </Suspense>
-<<<<<<< HEAD
-=======
-        <Suspense fallback={<div className="min-h-[300px]" aria-hidden="true" />}>
-          <Resume />
-        </Suspense>
->>>>>>> 856f1625fe432d4e52105f713b3b9d2eb303aa66
+
         <Suspense fallback={<div className="min-h-[400px]" aria-hidden="true" />}>
           <GitHub />
         </Suspense>

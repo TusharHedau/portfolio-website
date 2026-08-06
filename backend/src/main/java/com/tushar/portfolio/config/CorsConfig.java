@@ -24,11 +24,7 @@ public class CorsConfig {
 
         registry.addMapping("/api/**")
           .allowedOriginPatterns(origins)
-<<<<<<< HEAD
           .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS")
-=======
-          .allowedMethods("*")
->>>>>>> 856f1625fe432d4e52105f713b3b9d2eb303aa66
           .allowedHeaders("*")
           .allowCredentials(false);
       }

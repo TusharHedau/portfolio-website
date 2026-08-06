@@ -5,11 +5,8 @@ import { certifications } from '../data/portfolio';
 
 export const Certifications = () => {
   return (
-<<<<<<< HEAD
     <Section id="certifications" label="06. Certifications" title="Certifications" description="Industry-recognized certifications and credentials.">
-=======
-    <Section id="certifications" label="07. Certifications" title="Certifications" description="Industry-recognized certifications and credentials.">
->>>>>>> 856f1625fe432d4e52105f713b3b9d2eb303aa66
+
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-6">
         {certifications.map((cert, index) => (
           <motion.div

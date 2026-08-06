@@ -22,13 +22,10 @@ interface ProjectCardProps {
 const HighlightChip = ({ label }: { label: string }) => {
   // Map label → icon character for visual variety
   const iconMap: Record<string, string> = {
-<<<<<<< HEAD
     'AI Mock Interviews':    '🤖',
     'RBAC Security':         '🛡',
     'JWT Auth':              '🔑',
     'Placement Portal':      '🎓',
-=======
->>>>>>> 856f1625fe432d4e52105f713b3b9d2eb303aa66
     'Reactive Architecture': '⚡',
     'Dockerized':            '🐳',
     'Caching Enabled':       '🗄',
@@ -37,6 +34,7 @@ const HighlightChip = ({ label }: { label: string }) => {
     'Production Ready':      '✅',
     'Unit Tested':           '🧪',
   };
+
   const icon = iconMap[label] ?? '◈';
 
   return (

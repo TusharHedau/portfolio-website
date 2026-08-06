@@ -162,7 +162,7 @@ export const certifications: Certification[] = [
 export const projects: Project[] = [
   // ── FEATURED ────────────────────────────────────────────────────────
   {
-<<<<<<< HEAD
+
     id: 'kushorra-campus-placement',
     title: 'Kushorra – AI-Powered Campus Placement Platform',
     subtitle: 'AI-powered campus placement & assessment platform with RBAC security',
@@ -196,8 +196,8 @@ export const projects: Project[] = [
   },
   // ── OTHER PROJECTS ───────────────────────────────────────────────────
   {
-=======
->>>>>>> 856f1625fe432d4e52105f713b3b9d2eb303aa66
+
+
     id: 'github-org-access-report',
     title: 'GitHub Organization Access Report API',
     subtitle: 'Production-ready Spring Boot REST API for organization-wide repository access reporting',
@@ -240,13 +240,9 @@ export const projects: Project[] = [
     ],
     technologies: ['Java 21', 'Spring Boot 3', 'WebClient', 'GitHub API', 'Docker', 'Maven', 'OpenAPI', 'Caffeine', 'JUnit 5', 'Mockito', 'REST API'],
     githubUrl: 'https://github.com/TusharHedau/Github-Report-API',
-<<<<<<< HEAD
-  },
-=======
     featured: true,
   },
   // ── OTHER PROJECTS ───────────────────────────────────────────────────
->>>>>>> 856f1625fe432d4e52105f713b3b9d2eb303aa66
   {
     id: 'cloud-file-storage',
     title: 'Cloud File Storage System',
