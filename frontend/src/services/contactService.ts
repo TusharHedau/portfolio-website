@@ -1,13 +1,10 @@
-import axios from 'axios';
+import { apiClient } from './apiClient';
 import type { ContactRequest, ContactResponse } from '../types/portfolio';
-
-const api = axios.create({
-  baseURL: import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080/api',
-});
 
 export const contactService = {
   submitContact: async (data: ContactRequest): Promise<ContactResponse> => {
-    const response = await api.post<ContactResponse>('/contact', data);
+    const response = await apiClient.post<ContactResponse>('/contact', data);
     return response.data;
   },
 };
+

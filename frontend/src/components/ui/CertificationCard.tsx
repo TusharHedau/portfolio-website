@@ -1,36 +1,45 @@
 import React from 'react';
-import { motion } from 'framer-motion';
-import { useReducedMotionPreference } from '../../hooks/useReducedMotionPreference';
 import type { Certification } from '../../data/portfolio';
 
-interface CertificationCardProps {
-  certification: Certification;
-  index: number;
-}
+interface CertificationCardProps extends Certification {}
 
-export const CertificationCard: React.FC<CertificationCardProps> = ({ certification, index }) => {
-  const preferReducedMotion = useReducedMotionPreference();
-
+export const CertificationCard: React.FC<CertificationCardProps> = ({
+  title,
+  issuer,
+  credentialUrl,
+  credentialId,
+  date,
+}) => {
   return (
-    <motion.div
-      initial={preferReducedMotion ? {} : { opacity: 0, y: 24 }}
-      whileInView={preferReducedMotion ? {} : { opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-60px' }}
-      transition={preferReducedMotion ? {} : { duration: 0.55, ease: [0.16, 1, 0.3, 1], delay: index * 0.08 }}
-      className="relative rounded-lg border border-[var(--color-surface-muted)] bg-[var(--color-surface-base)] p-6"
-    >
-      <div className="flex items-start gap-4">
-        <div className="flex-shrink-0 mt-1">
-          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-[var(--color-surface-strong)]" aria-hidden="true">
-            <circle cx="12" cy="8" r="6" />
-            <path d="M15.477 12.89L17 22l-5-3-5 3 1.523-9.11" />
+    <div className="rounded-2xl border border-[rgba(255,255,255,0.06)] bg-[var(--color-surface-raised)] p-5 hover:border-violet-500/20 hover:shadow-[0_0_20px_rgba(124,58,237,0.05)] transition-all duration-300">
+      <div className="flex items-start gap-3 mb-3">
+        <div className="w-8 h-8 flex items-center justify-center rounded-lg bg-violet-500/15 text-violet-400 flex-shrink-0 mt-0.5">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+            <polyline points="22 4 12 14.01 9 11.01" />
           </svg>
         </div>
-        <div className="flex-1 min-w-0">
-          <h3 className="text-base font-semibold text-white mb-1 leading-tight">{certification.title}</h3>
-          <p className="text-sm text-[var(--color-text-tertiary)]">{certification.issuer}</p>
+        <div>
+          <h3 className="text-base font-semibold text-white">{title}</h3>
+          <p className="text-sm text-violet-400">{issuer}</p>
         </div>
       </div>
-    </motion.div>
+      <div className="flex items-center gap-4 text-xs text-[var(--color-text-tertiary)]">
+        {date && <span>{date}</span>}
+        {credentialId && (
+          <span className="font-mono">ID: {credentialId}</span>
+        )}
+        {credentialUrl && (
+          <a
+            href={credentialUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-violet-400 hover:text-violet-300 transition-colors"
+          >
+            View Credential →
+          </a>
+        )}
+      </div>
+    </div>
   );
 };

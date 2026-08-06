@@ -1,37 +1,58 @@
 :root {
   /* ── Text ── */
-  --color-text-primary: #f0f0f2;
-  --color-text-secondary: #ffffff;
-  --color-text-tertiary: #9ca3af;
-  --color-text-inverse: #000000;
+  --color-text-primary: #F8FAFC;
+  --color-text-secondary: #CBD5E1;
+  --color-text-tertiary: #94A3B8;
+  --color-text-inverse: #F8FAFC;
 
   /* ── Surfaces ── */
-  --color-surface-base: #16171d;
-  --color-surface-muted: #2e303a;
-  --color-surface-raised: #3b3d48;
-  --color-surface-strong: #7a7e8c;
+  --color-surface-base: #0B0F19;
+  --color-surface-muted: #111827;
+  --color-surface-raised: #1A2234;
+  --color-surface-strong: #1E293B;
+
+  /* ── Accent ── */
+  --color-accent-purple: #7C3AED;
+  --color-accent-blue: #3B82F6;
+  --color-accent-purple-hover: #8B5CF6;
+  --color-accent-success: #22C55E;
+
+  /* ── Gradients ── */
+  --color-accent-from: #7C3AED;
+  --color-accent-via: #7C3AED;
+  --color-accent-to: #3B82F6;
+  --color-accent-warm-from: #8B5CF6;
+  --color-accent-warm-to: #7C3AED;
+  --color-accent-cool-from: #3B82F6;
+  --color-accent-cool-to: #7C3AED;
 
   /* ── Spacing ── */
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
+  --space-1: 8px;
+  --space-2: 12px;
+  --space-3: 16px;
+  --space-4: 20px;
   --space-5: 24px;
   --space-6: 32px;
-  --space-7: 48px;
-  --space-8: 64px;
+  --space-7: 80px;
+  --space-8: 128px;
 
   /* ── Radius ── */
-  --radius-xs: 2px;
-  --radius-sm: 4px;
-  --radius-md: 8px;
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
   --radius-full: 9999px;
 
   /* ── Motion ── */
-  --motion-instant: 0ms;
-  --motion-fast: 150ms;
-  --motion-normal: 300ms;
+  --motion-instant: 150ms;
+  --motion-fast: 300ms;
+  --motion-normal: 800ms;
 
   /* ── Shadows ── */
-  --shadow-1: rgba(0, 0, 0, 0.15) 0 4px 6px -1px, rgba(0, 0, 0, 0.06) 0 2px 4px -1px;
+  --shadow-1: 0px 25px 50px -12px rgba(0, 0, 0, 0.4);
+  --shadow-glow: 0 0 60px -15px rgba(124, 58, 237, 0.3);
+  --shadow-glow-sm: 0 0 30px -10px rgba(124, 58, 237, 0.2);
+  --shadow-glow-blue: 0 0 30px -10px rgba(59, 130, 246, 0.2);
+  --shadow-soft: 0 4px 24px -4px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.04);
+  --shadow-card: 0 0 0 1px rgba(255, 255, 255, 0.06), 0 8px 32px -8px rgba(0, 0, 0, 0.4), 0 0 40px -20px rgba(124, 58, 237, 0.06);
 }

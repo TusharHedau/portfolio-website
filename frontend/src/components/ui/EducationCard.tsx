@@ -1,55 +1,53 @@
 import React from 'react';
-import { motion } from 'framer-motion';
-import { useReducedMotionPreference } from '../../hooks/useReducedMotionPreference';
 import type { Education } from '../../data/portfolio';
 
-interface EducationCardProps {
-  education: Education;
-  index: number;
-}
+interface EducationCardProps extends Education {}
 
-export const EducationCard: React.FC<EducationCardProps> = ({ education, index }) => {
-  const preferReducedMotion = useReducedMotionPreference();
-  const isFeatured = education.featured;
-
-  const duration =
-    education.startYear && education.endYear
-      ? `${education.startYear} — ${education.endYear}`
-      : education.year || '';
-
+export const EducationCard: React.FC<EducationCardProps> = ({
+  degree,
+  field,
+  institution,
+  location,
+  startYear,
+  endYear,
+  year,
+  score,
+  scoreType,
+  featured,
+}) => {
   return (
-    <motion.div
-      initial={preferReducedMotion ? {} : { opacity: 0, y: 24 }}
-      whileInView={preferReducedMotion ? {} : { opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-80px' }}
-      transition={preferReducedMotion ? {} : { duration: 0.55, ease: [0.16, 1, 0.3, 1], delay: index * 0.08 }}
-      className={`relative rounded-lg border p-6 md:p-8 ${
-        isFeatured
-          ? 'border-[var(--color-surface-raised)] bg-[var(--color-surface-base)]'
-          : 'border-[var(--color-surface-muted)] bg-[var(--color-surface-base)]'
+    <div
+      className={`rounded-2xl border border-[rgba(255,255,255,0.06)] bg-[var(--color-surface-raised)] p-6 transition-all duration-300 flex flex-col justify-between h-full ${
+        featured
+          ? 'border-t-[3px] border-t-violet-500 hover:shadow-[0_0_30px_rgba(124,58,237,0.06)]'
+          : 'hover:border-violet-500/20'
       }`}
     >
-      {isFeatured && (
-        <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-medium uppercase tracking-wider bg-[var(--color-surface-muted)] text-[var(--color-text-tertiary)] border border-[var(--color-surface-raised)] mb-4">
-          Featured
-        </span>
-      )}
-
-      <p className="text-xs font-medium text-[var(--color-text-tertiary)] tracking-widest uppercase mb-3">
-        {duration}
-      </p>
-
-      <h3 className="text-xl font-semibold text-white mb-1 leading-tight">{education.degree}</h3>
-      {education.field && (
-        <p className="text-sm text-[var(--color-text-secondary)] font-medium mb-2">{education.field}</p>
-      )}
-      <p className="text-sm text-[var(--color-text-tertiary)] mb-4">{education.institution}</p>
-
-      <div className="flex items-center gap-3">
-        <span className="inline-flex items-center px-2.5 py-1 rounded bg-[var(--color-surface-muted)] text-xs text-[var(--color-text-tertiary)] border border-[var(--color-surface-raised)] font-mono">
-          {education.scoreType} {education.score}
-        </span>
+      <div>
+        {featured && (
+          <span className="inline-flex items-center px-2.5 py-1 rounded-full text-[10px] font-semibold uppercase tracking-wider bg-violet-500/15 text-violet-400 border border-violet-500/20 mb-3">
+            Featured
+          </span>
+        )}
+        <h3 className={`${featured ? 'text-xl' : 'text-lg'} font-bold text-white mb-1`}>{degree}</h3>
+        {field && (
+          <p className="text-sm text-violet-400 font-medium mb-3">{field}</p>
+        )}
+        <p className="text-sm text-[var(--color-text-secondary)] mb-1">{institution}</p>
+        {location && (
+          <p className="text-xs text-[var(--color-text-tertiary)] mb-3">{location}</p>
+        )}
       </div>
-    </motion.div>
+
+      <div className="flex items-center gap-4 text-xs text-[var(--color-text-tertiary)] pt-4 border-t border-[rgba(255,255,255,0.04)] mt-4">
+        {startYear && endYear && (
+          <span>{startYear} – {endYear}</span>
+        )}
+        {year && (
+          <span>{year}</span>
+        )}
+        <span className="text-violet-400 font-semibold">{score} {scoreType}</span>
+      </div>
+    </div>
   );
 };

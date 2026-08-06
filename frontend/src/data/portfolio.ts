@@ -14,7 +14,7 @@ export const about = {
 
 export const experience = [
   {
-    company: 'Tradexa',
+    company: 'Tradexa Technologies Pvt. Ltd.',
     role: 'Java Developer',
     duration: 'December 2025 – June 2026',
     location: 'Pune, Maharashtra, India',
@@ -35,20 +35,24 @@ export const skills = {
       items: ['Java', 'Python', 'SQL', 'HTML5', 'CSS3'],
     },
     {
-      title: 'Frameworks & Backend',
-      items: ['Spring', 'Spring Boot', 'Spring AI', 'Spring Data JPA', 'Spring Security', 'JWT'],
+      title: 'Backend',
+      items: ['Spring Boot', 'Spring Security', 'Spring Data JPA', 'Spring AI', 'JWT', 'REST APIs', 'Hibernate'],
     },
     {
-      title: 'Databases',
+      title: 'Frontend',
+      items: ['React', 'HTML5', 'CSS3', 'Tailwind CSS'],
+    },
+    {
+      title: 'Database',
       items: ['MySQL', 'Redis'],
     },
     {
-      title: 'Tools & Technologies',
-      items: ['Git', 'GitHub', 'Maven', 'Docker', 'Postman', 'IntelliJ IDEA', 'VS Code'],
+      title: 'Cloud & DevOps',
+      items: ['Docker', 'GitHub Actions', 'Linux'],
     },
     {
-      title: 'Core Concepts',
-      items: ['Object-Oriented Programming', 'Data Structures & Algorithms', 'Microservices Architecture', 'RESTful APIs'],
+      title: 'Tools',
+      items: ['Git', 'GitHub', 'Maven', 'Postman', 'IntelliJ IDEA', 'VS Code'],
     },
   ],
   primaryStack: ['Java', 'Spring Boot', 'REST APIs', 'MySQL', 'Microservices', 'Docker'],
@@ -62,11 +66,13 @@ export interface Project {
   problem?: string;
   solution?: string;
   features: string[];
+  highlights?: string[];   // Premium feature chips shown on the card
   architecture?: string[];
   aiWorkflow?: string[];
   technologies: string[];
   githubUrl?: string;
   liveUrl?: string;
+  swaggerUrl?: string;     // Swagger / API docs link
   featured?: boolean;
 }
 
@@ -153,23 +159,94 @@ export const certifications: Certification[] = [
   },
 ];
 
-export interface Project {
-  id: string;
-  title: string;
-  subtitle: string;
-  description: string;
-  problem?: string;
-  solution?: string;
-  features: string[];
-  architecture?: string[];
-  aiWorkflow?: string[];
-  technologies: string[];
-  githubUrl?: string;
-  liveUrl?: string;
-  featured?: boolean;
-}
-
 export const projects: Project[] = [
+  // ── FEATURED ────────────────────────────────────────────────────────
+  {
+<<<<<<< HEAD
+    id: 'kushorra-campus-placement',
+    title: 'Kushorra – AI-Powered Campus Placement Platform',
+    subtitle: 'AI-powered campus placement & assessment platform with RBAC security',
+    description:
+      'An AI-powered campus placement platform that helps students prepare for placements through aptitude tests, coding assessments, AI mock interviews, resume building, and job opportunities. Contributed as a Backend Developer developing secure and scalable backend services.',
+    problem:
+      'Campus placement processes, student assessments, and mock interview preparations are often fragmented, difficult to track, and lack scalable security controls for multi-tenant roles.',
+    solution:
+      'Engineered scalable REST APIs using Spring Boot, implemented JWT authentication with Role-Based Access Control (Admin, Faculty, Student), and designed an optimized MySQL database architecture for seamless placement workflows.',
+    features: [
+      'AI Mock Interviews & Coding Assessments',
+      'Aptitude Tests & Resume Builder',
+      'Job Portal & Placement Management',
+      'Student Dashboard, Faculty Dashboard & Admin Panel',
+      'JWT Authentication & Authorization',
+      'Role-Based Access Control (RBAC)',
+      'Optimized MySQL Database Schema',
+      'Comprehensive REST API testing via Postman',
+    ],
+    highlights: [
+      'AI Mock Interviews',
+      'RBAC Security',
+      'JWT Auth',
+      'Placement Portal',
+      'Production Ready',
+    ],
+    architecture: ['React Client', 'REST API', 'Spring Boot', 'Spring Security / JWT', 'MySQL Database'],
+    technologies: ['Java', 'Spring Boot', 'Spring Security', 'JWT Authentication', 'MySQL', 'REST APIs', 'Git', 'GitHub', 'Postman'],
+    liveUrl: 'https://kushorra.web.app/',
+    featured: true,
+  },
+  // ── OTHER PROJECTS ───────────────────────────────────────────────────
+  {
+=======
+>>>>>>> 856f1625fe432d4e52105f713b3b9d2eb303aa66
+    id: 'github-org-access-report',
+    title: 'GitHub Organization Access Report API',
+    subtitle: 'Production-ready Spring Boot REST API for organization-wide repository access reporting',
+    description:
+      'A production-ready Spring Boot REST API that generates organization-wide GitHub repository access reports by integrating with the GitHub REST API. Instead of answering "Who has access to this repo?", it answers "Which repositories can this user access?" — a user-centric perspective built for engineering teams managing large GitHub organizations.',
+    problem:
+      'Managing access across dozens of repositories in a GitHub organization is a manual, error-prone process. Administrators lack tooling to quickly audit which repositories a specific user or team can access — exposing a real operational blind spot in access governance.',
+    solution:
+      'Built a layered Spring Boot REST API that integrates reactively with the GitHub REST API using WebClient. The solution includes Caffeine-based smart caching, retry with exponential backoff for rate-limit resilience, pagination support, global exception handling, Docker containerization, and full OpenAPI/Swagger documentation — ready for production use.',
+    features: [
+      'Generates organization-wide GitHub repository access reports',
+      'User-centric repository mapping (which repos can this user access?)',
+      'Reactive API calls using Spring WebClient',
+      'Caffeine caching for repeated queries',
+      'Retry mechanism with exponential backoff',
+      'GitHub API rate-limit aware design',
+      'Pagination support for large organizations',
+      'Global exception handling',
+      'Docker containerization',
+      'OpenAPI / Swagger documentation',
+      'Unit tested with JUnit 5 & Mockito',
+      'Layered architecture (Controller → Service → Client)',
+    ],
+    highlights: [
+      'Reactive Architecture',
+      'Dockerized',
+      'Caching Enabled',
+      'Retry Mechanism',
+      'Rate-limit Aware',
+      'Production Ready',
+      'Unit Tested',
+    ],
+    architecture: [
+      'Client',
+      'ReportController',
+      'ReportService',
+      'GithubService',
+      'GithubClient',
+      'GitHub REST API',
+    ],
+    technologies: ['Java 21', 'Spring Boot 3', 'WebClient', 'GitHub API', 'Docker', 'Maven', 'OpenAPI', 'Caffeine', 'JUnit 5', 'Mockito', 'REST API'],
+    githubUrl: 'https://github.com/TusharHedau/Github-Report-API',
+<<<<<<< HEAD
+  },
+=======
+    featured: true,
+  },
+  // ── OTHER PROJECTS ───────────────────────────────────────────────────
+>>>>>>> 856f1625fe432d4e52105f713b3b9d2eb303aa66
   {
     id: 'cloud-file-storage',
     title: 'Cloud File Storage System',

@@ -17,11 +17,20 @@ public class CorsConfig {
     return new WebMvcConfigurer() {
       @Override
       public void addCorsMappings(CorsRegistry registry) {
+        String[] origins = frontendUrl.split(",");
+        for (int i = 0; i < origins.length; i++) {
+          origins[i] = origins[i].trim();
+        }
+
         registry.addMapping("/api/**")
-          .allowedOrigins(frontendUrl)
+          .allowedOriginPatterns(origins)
+<<<<<<< HEAD
           .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS")
+=======
+          .allowedMethods("*")
+>>>>>>> 856f1625fe432d4e52105f713b3b9d2eb303aa66
           .allowedHeaders("*")
-          .allowCredentials(true);
+          .allowCredentials(false);
       }
     };
   }

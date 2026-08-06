@@ -9,7 +9,6 @@ import { lazy, Suspense } from 'react';
 const Projects = lazy(() => import('./sections/Projects').then(module => ({ default: module.Projects })));
 const Education = lazy(() => import('./sections/Education').then(module => ({ default: module.Education })));
 const Certifications = lazy(() => import('./sections/Certifications').then(module => ({ default: module.Certifications })));
-const Resume = lazy(() => import('./sections/Resume').then(module => ({ default: module.Resume })));
 const GitHub = lazy(() => import('./sections/GitHub').then(module => ({ default: module.GitHub })));
 const Contact = lazy(() => import('./sections/Contact').then(module => ({ default: module.Contact })));
 const Footer = lazy(() => import('./sections/Footer').then(module => ({ default: module.Footer })));
@@ -29,22 +28,25 @@ function App() {
         <About />
         <Experience />
         <Skills />
-        <Suspense fallback={<div className="min-h-[200px]" />}>
+        <Suspense fallback={<div className="min-h-[600px]" aria-hidden="true" />}>
           <Projects />
         </Suspense>
-        <Suspense fallback={<div className="min-h-[200px]" />}>
+        <Suspense fallback={<div className="min-h-[400px]" aria-hidden="true" />}>
           <Education />
         </Suspense>
-        <Suspense fallback={<div className="min-h-[200px]" />}>
+        <Suspense fallback={<div className="min-h-[300px]" aria-hidden="true" />}>
           <Certifications />
         </Suspense>
-        <Suspense fallback={<div className="min-h-[200px]" />}>
+<<<<<<< HEAD
+=======
+        <Suspense fallback={<div className="min-h-[300px]" aria-hidden="true" />}>
           <Resume />
         </Suspense>
-        <Suspense fallback={<div className="min-h-[200px]" />}>
+>>>>>>> 856f1625fe432d4e52105f713b3b9d2eb303aa66
+        <Suspense fallback={<div className="min-h-[400px]" aria-hidden="true" />}>
           <GitHub />
         </Suspense>
-        <Suspense fallback={<div className="min-h-[200px]" />}>
+        <Suspense fallback={<div className="min-h-[400px]" aria-hidden="true" />}>
           <Contact />
         </Suspense>
       </main>

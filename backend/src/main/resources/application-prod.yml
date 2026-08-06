@@ -4,24 +4,39 @@ spring:
       on-profile: prod
 
   datasource:
-    url: ${DB_URL}
-    username: ${DB_USERNAME}
-    password: ${DB_PASSWORD}
-    driver-class-name: ${DB_DRIVER:com.mysql.cj.jdbc.Driver}
+<<<<<<< HEAD
+    url: ${dbc:mysql://localhost:3306/Myportfolio}
+    username: ${root}
+    password: ${1234}
+    driver-class-name: ${com.mysql.cj.jdbc.Driver}
+=======
+    url: jdbc:h2:mem:portfoliodb
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+
+  h2:
+    console:
+      enabled: false
+>>>>>>> 856f1625fe432d4e52105f713b3b9d2eb303aa66
 
   jpa:
     hibernate:
-      ddl-auto: validate
+      ddl-auto: update
     open-in-view: false
+<<<<<<< HEAD
     properties:
       hibernate:
-        dialect: ${HIBERNATE_DIALECT:org.hibernate.dialect.MySQLDialect}
+        dialect: org.hibernate.dialect.MySQLDialect
+=======
+    database-platform: org.hibernate.dialect.H2Dialect
+>>>>>>> 856f1625fe432d4e52105f713b3b9d2eb303aa66
 
   mail:
-    host: ${MAIL_HOST}
-    port: ${MAIL_PORT}
-    username: ${MAIL_USERNAME}
-    password: ${MAIL_PASSWORD}
+    host: ${MAIL_HOST:smtp.gmail.com}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
     properties:
       mail:
         smtp:
@@ -30,8 +45,9 @@ spring:
             enable: true
 
 server:
-  port: ${SERVER_PORT:8080}
+  port: ${PORT:8080}
 
+<<<<<<< HEAD
   compression:
     enabled: true
     mime-types: text/plain,text/html,text/xml,text/css,application/json,application/javascript,application/xml+rss,application/atom+xml,image/svg+xml
@@ -44,22 +60,28 @@ management:
     web:
       exposure:
         include: health,info
+
   endpoint:
     health:
       probes:
         enabled: true
 
-  logging:
-    pattern:
-      console: "%d{yyyy-MM-dd HH:mm:ss} %-5level %logger{36} - %msg%n"
-    level:
-      root: INFO
-      com.tushar.portfolio: INFO
+logging:
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} %-5level %logger{36} - %msg%n"
+
+  level:
+    root: INFO
+    com.tushar.portfolio: INFO
 
 springdoc:
   api-docs:
     path: /v3/api-docs
+
   swagger-ui:
     path: /swagger-ui/index.html
-    logback:
-      configuration: console
+=======
+github:
+  username: ${GITHUB_USERNAME:TusharHedau}
+  token: ${GITHUB_TOKEN:}
+>>>>>>> 856f1625fe432d4e52105f713b3b9d2eb303aa66

@@ -12,17 +12,17 @@ interface SectionProps {
 
 export const Section: React.FC<SectionProps> = ({ id, label, title, description, children, className = '' }) => {
   return (
-    <section id={id} className={`py-20 md:py-28 scroll-mt-24 ${className}`} aria-label={label}>
+    <section id={id} className={`py-12 md:py-16 lg:py-20 scroll-mt-20 ${className}`} aria-label={label}>
       <Container>
-        <div className="mb-12 md:mb-16">
-          <p className="text-xs font-medium tracking-widest uppercase text-[var(--color-text-tertiary)] mb-3">
+        <div className="mb-8 md:mb-10">
+          <p className="inline-block px-3 py-1 bg-violet-500/10 text-violet-400 rounded-full text-xs font-semibold mb-3 tracking-wider uppercase">
             {label}
           </p>
-          <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-white mb-4">
+          <h2 className="sec-title text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-white mb-3">
             {title}
           </h2>
           {description && (
-            <p className="text-base md:text-lg text-[var(--color-text-tertiary)] max-w-2xl leading-relaxed">
+            <p className="text-base text-[var(--color-text-tertiary)] max-w-2xl leading-relaxed">
               {description}
             </p>
           )}

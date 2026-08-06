@@ -6,16 +6,13 @@ import com.tushar.portfolio.entity.ContactMessage;
 import com.tushar.portfolio.entity.ContactStatus;
 import com.tushar.portfolio.repository.ContactMessageRepository;
 import com.tushar.portfolio.service.ContactService;
-import jakarta.mail.Session;
-import jakarta.mail.Transport;
-import jakarta.mail.internet.MimeMessage;
 import java.time.LocalDateTime;
+import java.util.Optional;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.mail.MailException;
 import org.springframework.mail.MailSendException;
-import org.springframework.mail.SimpleMailMessage;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.mail.javamail.MimeMessageHelper;
 import org.springframework.stereotype.Service;
@@ -27,7 +24,7 @@ public class ContactServiceImpl implements ContactService {
   private static final Logger log = LoggerFactory.getLogger(ContactServiceImpl.class);
 
   private final ContactMessageRepository contactMessageRepository;
-  private final JavaMailSender mailSender;
+  private final Optional<JavaMailSender> mailSender;
 
   @Value("${MAIL_USERNAME:}")
   private String mailUsername;
@@ -35,7 +32,7 @@ public class ContactServiceImpl implements ContactService {
   @Value("${MAIL_PASSWORD:}")
   private String mailPassword;
 
-  public ContactServiceImpl(ContactMessageRepository contactMessageRepository, JavaMailSender mailSender) {
+  public ContactServiceImpl(ContactMessageRepository contactMessageRepository, Optional<JavaMailSender> mailSender) {
     this.contactMessageRepository = contactMessageRepository;
     this.mailSender = mailSender;
   }
@@ -70,22 +67,24 @@ public class ContactServiceImpl implements ContactService {
   }
 
   private void sendEmailNotification(ContactRequest request, Long id) throws MailException {
-    MimeMessage mimeMessage = mailSender.createMimeMessage();
-    try {
-      MimeMessageHelper helper = new MimeMessageHelper(mimeMessage, false);
-      helper.setTo(mailUsername);
-      helper.setSubject("Portfolio Contact: " + request.subject());
-      helper.setText(
-        "Name: " + request.name() + "\n"
-          + "Email: " + request.email() + "\n"
-          + "Subject: " + request.subject() + "\n\n"
-          + "Message:\n" + request.message() + "\n\n"
-          + "Saved message id: " + id,
-        false
-      );
-      mailSender.send(mimeMessage);
-    } catch (Exception ex) {
-      throw new MailSendException("Failed to send contact email", ex);
-    }
+    mailSender.ifPresent(sender -> {
+      try {
+        var mimeMessage = sender.createMimeMessage();
+        MimeMessageHelper helper = new MimeMessageHelper(mimeMessage, false);
+        helper.setTo(mailUsername);
+        helper.setSubject("Portfolio Contact: " + request.subject());
+        helper.setText(
+          "Name: " + request.name() + "\n"
+            + "Email: " + request.email() + "\n"
+            + "Subject: " + request.subject() + "\n\n"
+            + "Message:\n" + request.message() + "\n\n"
+            + "Saved message id: " + id,
+          false
+        );
+        sender.send(mimeMessage);
+      } catch (Exception ex) {
+        throw new MailSendException("Failed to send contact email", ex);
+      }
+    });
   }
 }

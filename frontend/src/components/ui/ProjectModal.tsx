@@ -4,6 +4,7 @@ import { Button } from '../common/Button';
 import { TechTag } from '../ui/TechTag';
 import { ArchitectureFlow } from '../ui/ArchitectureFlow';
 import { useReducedMotionPreference } from '../../hooks/useReducedMotionPreference';
+import { BookOpen } from 'lucide-react';
 import type { Project } from '../../data/portfolio';
 
 interface ProjectModalProps {
@@ -86,7 +87,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, isOpen, onC
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: preferReducedMotion ? 0 : 0.2 }}
-            className="absolute inset-0 bg-black/60"
+            className="absolute inset-0 bg-black/60 backdrop-blur-sm"
             onClick={handleOverlayClick}
             aria-hidden="true"
           />
@@ -99,14 +100,14 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, isOpen, onC
             animate={preferReducedMotion ? {} : { opacity: 1, y: 0, scale: 1 }}
             exit={preferReducedMotion ? {} : { opacity: 0, y: 24, scale: 0.98 }}
             transition={preferReducedMotion ? {} : { duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-            className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-lg border border-[var(--color-surface-muted)] bg-[var(--color-surface-base)] shadow-lg"
+            className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl border border-[rgba(255,255,255,0.06)] bg-[var(--color-surface-base)] glass-card shadow-2xl"
           >
-            <div className="flex items-start justify-between gap-4 p-6 md:p-8 border-b border-[var(--color-surface-muted)]">
+            <div className="flex items-start justify-between gap-4 p-6 md:p-8 pb-6">
               <div>
-                <p className="text-xs font-medium text-[var(--color-text-tertiary)] tracking-widest uppercase mb-2">
+                <p className="text-xs font-semibold text-violet-400 tracking-widest uppercase mb-2">
                   Project Details
                 </p>
-                <h2 id="project-modal-title" className="text-2xl font-semibold text-white leading-tight">
+                <h2 id="project-modal-title" className="text-2xl font-bold text-white leading-tight">
                   {project.title}
                 </h2>
                 <p className="text-sm text-[var(--color-text-secondary)] mt-1">{project.subtitle}</p>
@@ -114,7 +115,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, isOpen, onC
               <button
                 ref={closeButtonRef}
                 onClick={onClose}
-                className="p-2 text-[var(--color-text-tertiary)] hover:text-white transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-white rounded min-h-[44px] min-w-[44px] flex items-center justify-center flex-shrink-0"
+                className="p-2 text-[var(--color-text-tertiary)] hover:bg-violet-500/20 hover:text-violet-400 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-violet-400 rounded-lg min-h-[44px] min-w-[44px] flex items-center justify-center flex-shrink-0"
                 aria-label="Close project details"
               >
                 <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -124,38 +125,47 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, isOpen, onC
               </button>
             </div>
 
+            <div className="h-px bg-gradient-to-r from-transparent via-violet-500/30 to-transparent" />
+
             <div className="p-6 md:p-8 space-y-6">
               <div>
                 <h3 className="text-sm font-semibold text-white uppercase tracking-wider mb-2">Overview</h3>
-                <p className="text-sm md:text-base text-[var(--color-text-tertiary)] leading-relaxed">
+                <p className="text-sm md:text-base text-[var(--color-text-secondary)] leading-relaxed">
                   {project.description}
                 </p>
               </div>
 
               {project.problem && (
-                <div>
-                  <h3 className="text-sm font-semibold text-white uppercase tracking-wider mb-2">Problem / Purpose</h3>
-                  <p className="text-sm md:text-base text-[var(--color-text-tertiary)] leading-relaxed">
-                    {project.problem}
-                  </p>
-                </div>
+                <>
+                  <div className="h-px bg-[var(--color-surface-muted)]/50" />
+                  <div>
+                    <h3 className="text-sm font-semibold text-white uppercase tracking-wider mb-2">Problem / Purpose</h3>
+                    <p className="text-sm md:text-base text-[var(--color-text-secondary)] leading-relaxed">
+                      {project.problem}
+                    </p>
+                  </div>
+                </>
               )}
 
               {project.solution && (
-                <div>
-                  <h3 className="text-sm font-semibold text-white uppercase tracking-wider mb-2">Solution</h3>
-                  <p className="text-sm md:text-base text-[var(--color-text-tertiary)] leading-relaxed">
-                    {project.solution}
-                  </p>
-                </div>
+                <>
+                  <div className="h-px bg-[var(--color-surface-muted)]/50" />
+                  <div>
+                    <h3 className="text-sm font-semibold text-white uppercase tracking-wider mb-2">Solution</h3>
+                    <p className="text-sm md:text-base text-[var(--color-text-secondary)] leading-relaxed">
+                      {project.solution}
+                    </p>
+                  </div>
+                </>
               )}
 
+              <div className="h-px bg-[var(--color-surface-muted)]/50" />
               <div>
                 <h3 className="text-sm font-semibold text-white uppercase tracking-wider mb-2">Key Features</h3>
                 <ul className="grid grid-cols-1 md:grid-cols-2 gap-2">
                   {project.features.map((feature) => (
-                    <li key={feature} className="flex gap-2 text-sm text-[var(--color-text-tertiary)]">
-                      <span className="mt-1.5 h-1 w-1 flex-shrink-0 rounded-full bg-[var(--color-surface-strong)]" />
+                    <li key={feature} className="flex gap-2 text-sm text-[var(--color-text-secondary)]">
+                      <span className="text-violet-400 mt-0.5 flex-shrink-0">▸</span>
                       <span>{feature}</span>
                     </li>
                   ))}
@@ -163,19 +173,26 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, isOpen, onC
               </div>
 
               {project.architecture && (
-                <div>
-                  <h3 className="text-sm font-semibold text-white uppercase tracking-wider mb-2">Architecture</h3>
-                  <ArchitectureFlow nodes={project.architecture} className="text-xs" />
-                </div>
+                <>
+                  <div className="h-px bg-[var(--color-surface-muted)]/50" />
+                  <div>
+                    <h3 className="text-sm font-semibold text-white uppercase tracking-wider mb-2">Architecture</h3>
+                    <ArchitectureFlow nodes={project.architecture} className="text-xs" />
+                  </div>
+                </>
               )}
 
               {project.aiWorkflow && (
-                <div>
-                  <h3 className="text-sm font-semibold text-white uppercase tracking-wider mb-2">AI Workflow</h3>
-                  <ArchitectureFlow nodes={project.aiWorkflow} className="text-xs" />
-                </div>
+                <>
+                  <div className="h-px bg-[var(--color-surface-muted)]/50" />
+                  <div>
+                    <h3 className="text-sm font-semibold text-white uppercase tracking-wider mb-2">AI Workflow</h3>
+                    <ArchitectureFlow nodes={project.aiWorkflow} className="text-xs" />
+                  </div>
+                </>
               )}
 
+              <div className="h-px bg-[var(--color-surface-muted)]/50" />
               <div>
                 <h3 className="text-sm font-semibold text-white uppercase tracking-wider mb-2">Technology Stack</h3>
                 <div className="flex flex-wrap gap-2">
@@ -189,6 +206,13 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({ project, isOpen, onC
                 {project.githubUrl && (
                   <Button as="a" href={project.githubUrl} variant="primary" target="_blank" rel="noopener noreferrer">
                     View Code
+                  </Button>
+                )}
+                {project.swaggerUrl && (
+                  <Button as="a" href={project.swaggerUrl} variant="secondary" target="_blank" rel="noopener noreferrer">
+                    <span className="flex items-center gap-1.5">
+                      <BookOpen size={14} /> API Docs
+                    </span>
                   </Button>
                 )}
                 {project.liveUrl && (

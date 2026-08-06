@@ -10,7 +10,7 @@ interface FormFieldProps {
   error?: string;
   required?: boolean;
   autoComplete?: string;
-  inputMode?: 'text' | 'email' | 'tel';
+  inputMode?: string;
   rows?: number;
 }
 
@@ -25,52 +25,47 @@ export const FormField: React.FC<FormFieldProps> = ({
   required = false,
   autoComplete,
   inputMode,
-  rows,
+  rows = 4,
 }) => {
-  const isTextarea = rows !== undefined && rows > 1;
-  const ariaInvalid = error ? 'true' : undefined;
-  const describedBy = error ? `${id}-error` : undefined;
-
   return (
     <div className="mb-5">
       <label htmlFor={id} className="block text-sm font-medium text-[var(--color-text-secondary)] mb-2">
-        {label}
-        {required && <span className="text-[var(--color-surface-strong)] ml-1">*</span>}
+        {label} {required && <span className="text-violet-400">*</span>}
       </label>
-      {isTextarea ? (
+      {type === 'textarea' ? (
         <textarea
           id={id}
           value={value}
           onChange={onChange}
           placeholder={placeholder}
-          rows={rows}
-          aria-invalid={ariaInvalid}
-          aria-describedby={describedBy}
+          required={required}
           autoComplete={autoComplete}
-          className={`w-full rounded-md border bg-[var(--color-surface-base)] p-3 text-sm text-[var(--color-text-primary)] placeholder:text-[var(--color-text-tertiary)] transition-colors focus:outline-none focus:ring-2 focus:ring-white/20 ${
-            error ? 'border-red-500' : 'border-[var(--color-surface-muted)]'
+          rows={rows}
+          className={`w-full rounded-xl bg-[var(--color-surface-muted)] border text-[var(--color-text-primary)] placeholder-[var(--color-text-tertiary)] focus:outline-none transition-all duration-300 p-3 text-sm ${
+            error
+              ? 'border-red-500/50 focus:border-red-500 focus:ring-1 focus:ring-red-500/30'
+              : 'border-[rgba(255,255,255,0.06)] focus:border-violet-500/50 focus:ring-1 focus:ring-violet-500/20'
           }`}
         />
       ) : (
         <input
-          id={id}
           type={type}
+          id={id}
           value={value}
           onChange={onChange}
           placeholder={placeholder}
-          aria-invalid={ariaInvalid}
-          aria-describedby={describedBy}
+          required={required}
           autoComplete={autoComplete}
-          inputMode={inputMode}
-          className={`w-full rounded-md border bg-[var(--color-surface-base)] p-3 text-sm text-[var(--color-text-primary)] placeholder:text-[var(--color-text-tertiary)] transition-colors focus:outline-none focus:ring-2 focus:ring-white/20 ${
-            error ? 'border-red-500' : 'border-[var(--color-surface-muted)]'
+          inputMode={inputMode as 'text' | 'email' | 'tel' | 'url' | 'search' | 'none' | undefined}
+          className={`w-full rounded-xl bg-[var(--color-surface-muted)] border text-[var(--color-text-primary)] placeholder-[var(--color-text-tertiary)] focus:outline-none transition-all duration-300 p-3 text-sm ${
+            error
+              ? 'border-red-500/50 focus:border-red-500 focus:ring-1 focus:ring-red-500/30'
+              : 'border-[rgba(255,255,255,0.06)] focus:border-violet-500/50 focus:ring-1 focus:ring-violet-500/20'
           }`}
         />
       )}
       {error && (
-        <p id={`${id}-error`} className="mt-2 text-xs text-red-400">
-          {error}
-        </p>
+        <p className="mt-1.5 text-xs text-red-400">{error}</p>
       )}
     </div>
   );

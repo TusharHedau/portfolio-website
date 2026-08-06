@@ -1,7 +1,7 @@
 import React from 'react';
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: 'primary' | 'secondary' | 'link';
+  variant?: 'primary' | 'secondary' | 'ghost' | 'link';
   loading?: boolean;
   as?: 'button' | 'a';
   href?: string;
@@ -23,12 +23,13 @@ export const Button: React.FC<ButtonProps> = ({
   download,
   ...props
 }) => {
-  const baseStyles = 'inline-flex items-center justify-center font-medium rounded-md transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:opacity-50 disabled:pointer-events-none min-h-[44px] px-6 py-2.5';
-  
+  const baseStyles = 'inline-flex items-center justify-center font-medium transition-all duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-400 disabled:opacity-50 disabled:pointer-events-none min-h-[44px] rounded-xl px-6 py-3 text-sm tracking-wide';
+
   const variants = {
-    primary: 'bg-[var(--color-surface-muted)] text-[var(--color-text-primary)] border border-[var(--color-surface-raised)] hover:bg-[var(--color-surface-raised)] active:scale-[0.98]',
-    secondary: 'bg-transparent text-[var(--color-text-primary)] border border-[var(--color-surface-muted)] hover:bg-[var(--color-surface-muted)] active:scale-[0.98]',
-    link: 'bg-transparent text-[var(--color-text-primary)] hover:underline min-h-0 p-0 hover:text-white'
+    primary: 'bg-gradient-to-r from-violet-600 to-indigo-600 text-white border-0 hover:shadow-[0_0_30px_rgba(124,58,237,0.35)] hover:scale-[1.03] active:scale-[0.98] transition-all duration-300',
+    secondary: 'bg-transparent text-[var(--color-text-secondary)] border border-[var(--color-surface-raised)] hover:border-violet-500/50 hover:bg-violet-500/5 hover:text-white transition-all duration-300',
+    ghost: 'bg-transparent text-[var(--color-text-tertiary)] hover:text-white hover:bg-white/5 border-0 transition-all duration-300',
+    link: 'text-violet-400 hover:text-violet-300 underline-offset-4 hover:underline min-h-0 p-0',
   };
 
   const styles = `${baseStyles} ${variants[variant]} ${className}`;
